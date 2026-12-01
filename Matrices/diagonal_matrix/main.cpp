@@ -10,23 +10,27 @@ class Array{
     public:
         Array(int size){
             this->size = size;
-            A = new int[size];
+            A = new int[size]{};
             length = 0;
         }
 
         void set_diagonal_matrix(int i, int j, int x){
-            if(i == j){
+            if(i == j && i < size && j < size){
                 A[i-1] = x;
             }
         }
 
         int  get_diagonal_matrix(int i, int j){
-            if(i == j){
+            if(i == j && i < size && j < size){
                 return A[i-1];
             }
             else{
                 return 0;
             }
+        }
+
+        ~Array() {
+            delete[] A;
         }
 };
 
