@@ -1,0 +1,57 @@
+#include <iostream>
+using namespace std;
+
+class Array{
+    private:
+        int* A;
+        int length;
+        int size;
+
+    public:
+        Array(int size){
+            this->size = size;
+            A = new int[size];
+            length = 0;
+        }
+
+        void set_diagonal_matrix(int i, int j, int x){
+            if(i == j){
+                A[i-1] = x;
+            }
+        }
+
+        int  get_diagonal_matrix(int i, int j){
+            if(i == j){
+                return A[i-1];
+            }
+            else{
+                return 0;
+            }
+        }
+};
+
+int main(){
+    Array A(5);
+    for(int i = 0; i < 5; i++){
+        int k;
+        int j;
+        int num;
+        cout<<"Enter the A[i]\n";
+        cin>>j;
+        cout<<"Enter the A[j]\n";
+        cin>>k;
+        cout<<"Enter the number at A[i,j]\n";
+        cin>>num;
+        A.set_diagonal_matrix(k,j,num);
+    }
+    for(int i = 0; i < 5; i++){
+        int k;
+        int j;
+        cout<<"Enter the A[i]\n";
+        cin>>j;
+        cout<<"Enter the A[j]\n";
+        cin>>k;
+        cout<<A.get_diagonal_matrix(j,k)<<" ";
+    }
+    return 0;
+}
