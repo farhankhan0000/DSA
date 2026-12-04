@@ -14,6 +14,13 @@ class Array{
             A = new int[size];
         }
 
+        
+        void swap(int i, int j) {
+            int temp = A[i];
+            A[i] = A[j];
+            A[j] = temp;
+        }
+
         void initialization(int length){
             this->length = length;
             cout<<"Enter the elements in the Array";
@@ -50,6 +57,22 @@ class Array{
                 }
             }
             return -1;
+        }
+
+        void bubblesort(){
+            for(int i = 0; i < length-1; i++){
+                bool swapped = false;
+                for(int j = 0; j < length-i-1; j++){
+                    if(A[j] > A[j+1]){
+                        swap(A[j], A[j+1]);
+                        swapped = true;
+                    }
+                }
+                if(swapped == true){
+                    break;
+                }
+            }
+            
         }
 
         void show(){
