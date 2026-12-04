@@ -14,25 +14,45 @@ class Array{
             length = 0;
         }
 
-        void set_diagonal_matrix(int i, int j, int x){
-            if(i == j && i < size && j < size){
-                A[i-1] = x;
-            }
-        }
-
-        int  get_diagonal_matrix(int i, int j){
-            if(i == j && i < size && j < size){
-                return A[i-1];
-            }
-            else{
-                return 0;
-            }
-        }
+        void set_diagonal_matrix(int i, int j, int x);
+        int get_diagonal_matrix(int i, int j);
+        void display_diagonal_matrix();
 
         ~Array() {
             delete[] A;
         }
 };
+
+int Array::get_diagonal_matrix(int i, int j){
+    if(i == j && i < size && j < size){
+                    return A[i-1];
+                }
+                else{
+                    return 0;
+                }
+    }
+
+void Array::set_diagonal_matrix(int i, int j, int x){
+    if(i == j && i < size && j < size){
+                A[i-1] = x;
+            }
+}
+
+void Array::display_diagonal_matrix(){
+    for(int i = 0; i < size; i++){
+        for (int j = 0; j < size; j++)
+        {
+            if(i == j){
+                cout<<A[i]<<" ";
+            }
+            else{
+                cout<<"0 ";
+            }
+        }
+        cout<<endl;
+        
+    }
+}
 
 int main(){
     Array A(5);
@@ -48,14 +68,6 @@ int main(){
         cin>>num;
         A.set_diagonal_matrix(k,j,num);
     }
-    for(int i = 0; i < 5; i++){
-        int k;
-        int j;
-        cout<<"Enter the A[i]\n";
-        cin>>j;
-        cout<<"Enter the A[j]\n";
-        cin>>k;
-        cout<<A.get_diagonal_matrix(j,k)<<" ";
-    }
+    A.display_diagonal_matrix();
     return 0;
 }
