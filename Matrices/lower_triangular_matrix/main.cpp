@@ -1,13 +1,14 @@
 #include <iostream>
+#include <stdexcept>
 using namespace std;
 
-class Upper_Triangular_Matrix{
+class Lower_Triangular_Matrix{
     private:
         int** A;
         int n;
 
     public:
-        Upper_Triangular_Matrix(int n){
+        Lower_Triangular_Matrix(int n){
             this->n = n;
             A = new int*[n];
 
@@ -22,20 +23,23 @@ class Upper_Triangular_Matrix{
 
         void display_matrix();
 
-        ~Upper_Triangular_Matrix();
+        ~Lower_Triangular_Matrix();
 
 
 };
 
-void Upper_Triangular_Matrix::set_matrix(int i, int j, int x){
+void Lower_Triangular_Matrix::set_matrix(int i, int j, int x){
     if(i >= 0 && i < n && j >= 0 && j < n){
         if(j <= i){
         A[i][j] = x;
     }
+    else{
+        throw out_of_range("Invalid matrix position");
+    }
     }
 }
 
-int Upper_Triangular_Matrix::get_matrix(int i, int j){
+int Lower_Triangular_Matrix::get_matrix(int i, int j){
     if(i >= 0 && i < n && j >= 0 && j < n){
         if(j <= i){
             return A[i][j];
@@ -44,9 +48,12 @@ int Upper_Triangular_Matrix::get_matrix(int i, int j){
             return 0;
         }
     }
+    else{
+        throw out_of_range("Invalid matrix Postion");
+    }
 }
 
-void Upper_Triangular_Matrix::display_matrix(){
+void Lower_Triangular_Matrix::display_matrix(){
     for(int i = 0; i < n; i++){
         for(int j = 0; j < n; j++){
             cout<<A[i][j]<<" ";
@@ -55,15 +62,26 @@ void Upper_Triangular_Matrix::display_matrix(){
     }
 }
 
-Upper_Triangular_Matrix::~Upper_Triangular_Matrix(){
+Lower_Triangular_Matrix::~Lower_Triangular_Matrix(){
     for (int i = 0; i < n; i++)
     {
         delete [] A[i];
     }
-    delete A;
+    delete [] A;
 }
 
 int main(){
-
+    Lower_Triangular_Matrix A(5);
+    for (int i = 0; i < 5; i++)
+    {
+        for (int j = 0; j <= i; j++)
+        {
+            int num;
+            cin>>num;
+            A.set_matrix(i,j,num);
+        }
+        
+    }
+    A.display_matrix();
     return 0;
 }
