@@ -5,12 +5,12 @@ class Lower_Triangular_Matrix{
     private:
         int* A;
         int n;
-        int size;
+
 
     public:
-        Lower_Triangular_Matrix(int size, int n){
+        Lower_Triangular_Matrix( int n){
             this->n = n;
-            this->size = size;
+            int size = n*(n+1)/2;
             A = new int[size]{};
         }
 
@@ -84,7 +84,7 @@ Lower_Triangular_Matrix::~Lower_Triangular_Matrix(){
 }
 
 int main(){
-    Lower_Triangular_Matrix A(15, 5);
+    Lower_Triangular_Matrix A(5);
 
     for (int i = 1; i <= 5; i++)
     {
