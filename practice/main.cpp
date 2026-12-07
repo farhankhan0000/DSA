@@ -17,6 +17,20 @@ bool Power_2(int n){
     }
 }
 
+int digit_multiplication(int n){
+    int multi = 1;
+    if(n == 0){
+        return 0;
+    }
+    while(n > 0){
+        int digit = n % 10;
+        multi *= digit;
+        n = n/10;
+    }
+    return multi;
+}
+
 int main(){
     cout<<Power_2(12);
+    cout<<digit_multiplication(482);
 }
