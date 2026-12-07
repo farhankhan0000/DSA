@@ -30,6 +30,20 @@ int digit_multiplication(int n){
     return multi;
 }
 
+void printFactors(int n){
+    if(n <= 0){
+        return;
+    }
+
+    for(int i = 1; i <= n; i++){
+        if(n % i == 0){
+            cout<<i<<" ";
+        }
+    }
+}
+
+
+
 int main(){
     cout<<Power_2(12);
     cout<<digit_multiplication(482);
