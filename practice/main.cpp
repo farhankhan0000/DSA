@@ -42,6 +42,31 @@ void printFactors(int n){
     }
 }
 
+int get_gcd(int a, int b){
+    if(a > b){
+        while(b != 0){
+            int remainder = a % b;
+            a = b;
+            b = remainder;
+        }
+        return a;
+    }
+    else if(a < b){
+        while (a != 0)
+        {
+            int remainder = b % a;
+            b = a;
+            a = remainder;
+        }
+        return b;
+        
+    }
+
+    else{
+        return 0;
+    }
+}
+
 
 
 int main(){
