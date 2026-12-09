@@ -5,10 +5,13 @@ class Matrices{
     private:
         int* A;
         int n;
+        
 
     public:
+        int size;
         Matrices(int n){
             this->n = n;
+            size = 0;
             A = new int[n];
         }
 
@@ -29,6 +32,7 @@ class Matrices{
 };
 
 void Matrices::set_diagonal(int i, int j, int num){
+    size = n;
     if(i < n && j < n && i >= 0 && j >= 0){
         if(i==j){
         A[i-1] = num;
@@ -61,6 +65,7 @@ void Matrices::display_diagonal(){
 }
 
 void Matrices::set_lower_triangular(int i, int j, int num){
+    size = n*(n+1)/2;
     if(i >= 1 && i <= n && j >= 1 && j <= n){
         if(j <= i){
             A[((i*(i-1))/2)+(j-1)] = num;
@@ -95,6 +100,7 @@ void Matrices::display_lower_triangular(){
 }
 
 void Matrices::set_upper_triangular(int i, int j, int num){
+    size = n*(n+1)/2;
     if(i >= 1 && j >= 1 && i <= n && j <= n){
         if(i <= j){
             A[(n*(i-1))-(((i-2)*(i-1))/2)+(j-1)] = num;
@@ -129,6 +135,7 @@ void Matrices::display_upper_triangular(){
 }
 
 void Matrices::set_symmetric(int i, int j, int num){
+    size = n*(n+1)/2;
     if(i >= 1 && i <= n && j >= 1 && j <= n){
         if(j <= i){
             A[((i*(i-1))/2)+(j-1)] = num;
@@ -167,6 +174,107 @@ void Matrices::display_symmetric(){
 
 
 int main(){
+    int choice;
+    while (choice != 5)
+    {
+        cout<<"Choose \n1. Diagonal\n2. Lower Triangular\n3. Upper Triangular\n4. Symmetric\n5. Exit\n";
+        cin>>choice;
+        int n;
+        cout<<"Enter the dimension of Matrix\n";
+        cin>>n;
+        if(n <= 0){
+            cout<<"Invalid Matrix dimension";
+            continue;
+        }
+        Matrices M(n);
+
+        switch (choice)
+        {
+        case 1:
+            for (int i = 1; i <= M.size; i++)
+            {
+                
+                for (int j = 1; j <= M.size; j++)
+                {
+                    if(i==j){
+                        int num;
+                        cout<<"Enter the element\n";
+                        cin>>num;
+                        M.set_diagonal(i,j,num);
+                    }
+                    
+                }
+                
+            }
+            M.display_diagonal();
+            break;
+        
+        case 2:
+            for (int i = 1; i <= M.size; i++)
+            {
+                
+                for (int j = 1; j <= M.size; j++)
+                {
+                    if(j<=i){
+                        int num;
+                        cout<<"Enter the element\n";
+                        cin>>num;
+                        M.set_lower_triangular(i,j,num);
+                    }
+                    
+                }
+                
+            }
+            M.display_lower_triangular();
+            break;
+
+        case 3:
+            for (int i = 1; i <= M.size; i++)
+            {
+                
+                for (int j = 1; j <= M.size; j++)
+                {
+                    if(i <= j){
+                        int num;
+                        cout<<"Enter the element\n";
+                        cin>>num;
+                        M.set_upper_triangular(i,j,num);
+                    }
+                    
+                }
+                
+            }
+            M.display_upper_triangular();
+            break;
+
+        case 4:
+            for (int i = 1; i <= M.size; i++)
+            {
+                
+                for (int j = 1; j <= M.size; j++)
+                {
+                    if(j <= i){
+                        int num;
+                        cout<<"Enter the element\n";
+                        cin>>num;
+                        M.set_symmetric(i,j,num);
+                    }
+                    
+                }
+                M.display_symmetric(); 
+            }
+            break;
+        
+        default:
+            break;
+        }
     
+    }
+    
+
+    
+
+    
+
     return 0;
 }
