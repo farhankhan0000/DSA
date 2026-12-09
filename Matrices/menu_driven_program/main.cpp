@@ -11,8 +11,8 @@ class Matrices{
         int size;
         Matrices(int n){
             this->n = n;
-            size = 0;
-            A = new int[n];
+            size = n*(n+1)/2;
+            A = new int[size];
         }
 
         void set_diagonal(int i, int j, int num);
@@ -28,6 +28,9 @@ class Matrices{
         int get_symmetric(int i, int j);
         void display_symmetric();
 
+        ~Matrices(){
+            delete [] A;
+        }
         
 };
 
@@ -164,7 +167,7 @@ void Matrices::display_symmetric(){
     {
         for (int j = 1; j <= n; j++)
         {
-            cout<<get_diagonal(i,j)<<" ";
+            cout<<get_symmetric(i,j)<<" ";
         }
         cout<<endl;
     }
@@ -175,10 +178,15 @@ void Matrices::display_symmetric(){
 
 int main(){
     int choice;
-    while (choice != 5)
+    while (
+        true
+    )
     {
         cout<<"Choose \n1. Diagonal\n2. Lower Triangular\n3. Upper Triangular\n4. Symmetric\n5. Exit\n";
         cin>>choice;
+        if(choice == 5){
+            break;
+        }
         int n;
         cout<<"Enter the dimension of Matrix\n";
         cin>>n;
@@ -191,10 +199,10 @@ int main(){
         switch (choice)
         {
         case 1:
-            for (int i = 1; i <= M.size; i++)
+            for (int i = 1; i <= n; i++)
             {
                 
-                for (int j = 1; j <= M.size; j++)
+                for (int j = 1; j <= n; j++)
                 {
                     if(i==j){
                         int num;
@@ -210,10 +218,10 @@ int main(){
             break;
         
         case 2:
-            for (int i = 1; i <= M.size; i++)
+            for (int i = 1; i <= n; i++)
             {
                 
-                for (int j = 1; j <= M.size; j++)
+                for (int j = 1; j <= n; j++)
                 {
                     if(j<=i){
                         int num;
@@ -229,10 +237,10 @@ int main(){
             break;
 
         case 3:
-            for (int i = 1; i <= M.size; i++)
+            for (int i = 1; i <= n; i++)
             {
                 
-                for (int j = 1; j <= M.size; j++)
+                for (int j = 1; j <= n; j++)
                 {
                     if(i <= j){
                         int num;
@@ -248,10 +256,10 @@ int main(){
             break;
 
         case 4:
-            for (int i = 1; i <= M.size; i++)
+            for (int i = 1; i <= n; i++)
             {
                 
-                for (int j = 1; j <= M.size; j++)
+                for (int j = 1; j <= n; j++)
                 {
                     if(j <= i){
                         int num;
@@ -261,8 +269,8 @@ int main(){
                     }
                     
                 }
-                M.display_symmetric(); 
             }
+            M.display_symmetric(); 
             break;
         
         default:
