@@ -29,6 +29,8 @@ class Sparse{
 
         void create();
 
+        void show();
+
 
 };
 
@@ -47,6 +49,14 @@ void Sparse::create(){
         cin>>E[l].j;
         cout<<"Enter the element\n";
         cin>>E[l].x;
+    }
+    
+}
+
+void Sparse::show(){
+    for (int i = 0; i < num; i++)
+    {
+        cout<<E[i].x<<" ";
     }
     
 }
