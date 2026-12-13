@@ -9,6 +9,8 @@ class Element{
         int x;
 };
 
+
+
 class Sparse{
     public:
         int m;
@@ -28,8 +30,7 @@ class Sparse{
         }
 
         void create();
-
-        void show();
+        void display();
 
 
 };
@@ -53,10 +54,20 @@ void Sparse::create(){
     
 }
 
-void Sparse::show(){
-    for (int i = 0; i < num; i++)
+void Sparse::display(){
+    int k = 0;
+    for (int i = 1; i <= m; i++)
     {
-        cout<<E[i].x<<" ";
+        for (int j = 1; j <= m; j++)
+        {
+            if(E[k].i == i && E[k].j == j){
+                cout<<E[k++].x<<" ";
+            }
+            else{
+                cout<<"0 ";
+            }
+        }
+        cout<<endl;
     }
     
 }
