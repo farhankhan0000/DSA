@@ -36,8 +36,6 @@ class Sparse{
 };
 
 void Sparse::create(){
-    cout<<"Enter dimensions\n";
-    cin>>m>>n;
     cout<<"Enter total number of elements\n";
     cin>>num;
     E = new Element[num];
@@ -58,7 +56,7 @@ void Sparse::display(){
     int k = 0;
     for (int i = 1; i <= m; i++)
     {
-        for (int j = 1; j <= m; j++)
+        for (int j = 1; j <= n; j++)
         {
             if(E[k].i == i && E[k].j == j){
                 cout<<E[k++].x<<" ";
@@ -70,4 +68,12 @@ void Sparse::display(){
         cout<<endl;
     }
     
+}
+
+
+int main(){
+    Sparse M(4,5);
+    M.create();
+    M.display();
+    return 0;
 }
