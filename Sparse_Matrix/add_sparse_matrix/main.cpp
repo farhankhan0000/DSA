@@ -52,6 +52,7 @@ void Sparse::display(){
         {
             if(E[k].i==i && E[k].j==j){
                 cout<<E[k].x<<" ";
+                k++;
             }
             else{
                 cout<<"0 ";
