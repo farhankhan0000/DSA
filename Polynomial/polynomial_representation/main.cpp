@@ -1,4 +1,5 @@
 #include <iostream>
+#include <math.h>
 using namespace std;
 
 class Term{
@@ -20,6 +21,7 @@ class Poly{
 
         void create();
         void display();
+        void evaluate(int x);
 
         ~Poly(){
             delete [] t;
@@ -45,4 +47,13 @@ void Poly::display(){
         cout<<t[i].coeff<<" "<<t[i].expo;
     }
     
+}
+
+void Poly::evaluate(int x){
+    int sum = 0;
+    for (int i = 0; i < n; i++)
+    {
+        sum += t[i].coeff * pow(x, t[i].expo);
+    }
+    cout<<sum;
 }
