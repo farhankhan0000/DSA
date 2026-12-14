@@ -136,3 +136,16 @@ void Sparse::add(Sparse& S, Sparse& T){
     
 
 }
+
+
+int main(){
+    Sparse s1(5,6);
+    Sparse s2(5,6);
+    Sparse s3(5,6);
+    s1.create();
+    cout<<"1st Matrix created \n";
+    s2.create();
+    cout<<"2nd Matrix created \n";
+    s1.add(s2,s3);
+    s3.display();
+}
