@@ -45,7 +45,7 @@ void Poly::create(){
 void Poly::display(){
     for (int i = 0; i < num; i++)
     {
-        cout<<t[i].coeff<<" "<<t[i].expo;
+        cout<<t[i].coeff<<" "<<t[i].expo<<" ";
     }
     
 }
@@ -70,11 +70,13 @@ void Poly::add(Poly& P, Poly& S){
     while(i < num && j < P.num){
         if(t[i].expo > P.t[j].expo){
             S.t[k].coeff = t[i].coeff;
+            S.t[k].expo = t[i].expo;
             i++;
             k++;
         }
         else if(t[i].expo < P.t[j].expo){
             S.t[k].coeff = P.t[j].coeff;
+            S.t[k].expo = P.t[j].expo;
             j++;
             k++;
         }
@@ -82,6 +84,7 @@ void Poly::add(Poly& P, Poly& S){
             int sum = t[i].coeff + P.t[j].coeff;
             if(sum != 0){
                 S.t[k].coeff = sum;
+                S.t[k].expo = t[i].expo;
                 k++;
                 i++;
                 j++;
@@ -90,13 +93,17 @@ void Poly::add(Poly& P, Poly& S){
     }
 
     while(i < num){
-        S.t[k].coeff = t[k].coeff;
+        S.t[k].coeff = t[i].coeff;
+        S.t[k].expo = t[i].expo;
         k++;
+        i++;
     }
 
     while(j < P.num){
-        S.t[k].coeff = P.t[k].coeff;
+        S.t[k].coeff = P.t[j].coeff;
+        S.t[k].expo = P.t[j].expo;
         k++;
+        j++;
     }
 
     S.num = k;
