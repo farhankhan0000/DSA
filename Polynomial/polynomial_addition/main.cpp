@@ -63,39 +63,23 @@ void Poly::add(Poly& P, Poly& S){
     int i = 0;
     int j = 0;
     int k = 0;
-    int new_num = 0;
-    while(i < num && j < P.num){
-        if(t[i].expo > P.t[j].expo){
-            new_num ++;
-            i++;
-        }
-        else if(t[i].expo < P.t[j].expo){
-            new_num++;
-            j++;
-        }
-        else if(t[i].expo == P.t[j].expo){
-            new_num++;
-            i++;
-            j++;
-        }
-    }
     delete [] S.t;
-    S.t = new Term[new_num];
+    S.t = new Term[num+P.num];
     i = 0;
     j = 0;
-    while(i < num && j < P.num && k < new_num){
+    while(i < num && j < P.num){
         if(t[i].expo > P.t[j].expo){
             S.t[k].coeff = t[i].coeff;
             i++;
             k++;
         }
         else if(t[i].expo < P.t[j].expo){
-            S.t[k].coeff = P.t[j].expo;
+            S.t[k].coeff = P.t[j].coeff;
             j++;
             k++;
         }
         else if(t[i].expo == P.t[j].expo){
-            int sum = t[i].expo + P.t[j].expo;
+            int sum = t[i].coeff + P.t[j].coeff;
             if(sum != 0){
                 S.t[k].coeff = sum;
                 k++;
@@ -104,16 +88,28 @@ void Poly::add(Poly& P, Poly& S){
             }
         }
     }
+
+    while(i < num){
+        S.t[k].coeff = t[k].coeff;
+        k++;
+    }
+
+    while(j < P.num){
+        S.t[k].coeff = P.t[k].coeff;
+        k++;
+    }
+
+    S.num = k;
 }
 
 int main(){
     Poly P1(3);
     Poly P2(5);
-    Poly P3(5);
+    Poly P3(0);
     P1.create();
     cout<<"First Polynomial is created\n";
     P2.create();
     cout<<"Second Polynomial is created\n";
-    P3.add(P1,P2);
+    P1.add(P2,P3);
     P3.display();
 }
