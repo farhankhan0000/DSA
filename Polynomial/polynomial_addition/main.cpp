@@ -105,3 +105,15 @@ void Poly::add(Poly& P, Poly& S){
         }
     }
 }
+
+int main(){
+    Poly P1(3);
+    Poly P2(5);
+    Poly P3(5);
+    P1.create();
+    cout<<"First Polynomial is created\n";
+    P2.create();
+    cout<<"Second Polynomial is created\n";
+    P3.add(P1,P2);
+    P3.display();
+}
