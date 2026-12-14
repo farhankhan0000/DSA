@@ -30,6 +30,7 @@ void Poly::create(){
     t = new Term[n];
     for (int i = 0; i < n; i++)
     {
+        cout<<"Term no 1: "<<i+1<<endl;
         cout<<"Enter the coefficient of the term\n";
         cin>>t[i].coeff;
         cout<<"Enter the exponent of the term\n";
@@ -38,4 +39,10 @@ void Poly::create(){
     
 }
 
-
+void Poly::display(){
+    for (int i = 0; i < n; i++)
+    {
+        cout<<t[i].coeff<<" "<<t[i].expo;
+    }
+    
+}
