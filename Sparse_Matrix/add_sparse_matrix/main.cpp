@@ -73,7 +73,7 @@ void Sparse::add(Sparse& S, Sparse& T){
         for (int j = 1; j <= n; j++)
         {
             bool foundA = (a < num && E[a].i == i && E[a].j == j);
-            bool foundB = (b < num && E[b].i == i && E[b].j == j);
+            bool foundB = (b < S.num && S.E[b].i == i && S.E[b].j == j);
             if(foundA && foundB){
                 a++;
                 b++;
@@ -84,20 +84,51 @@ void Sparse::add(Sparse& S, Sparse& T){
                 new_num++;
             }
             else if(foundB){
-                a++;
+                b++;
                 new_num++;
             }
         }
         
     }
 
+    delete [] T.E;
+
     T.E = new Element[new_num];
     
+    a = 0;
+    b = 0;
+
     for (int i = 1; i <= m; i++)
     {
         for (int j = 1; j <= n; j++)
         {
-           
+           bool foundA = (a < num && E[a].i == i && E[a].j == j);
+           bool foundB = (b < S.num && S.E[b].i == i && S.E[b].j == j);
+           if(foundA && foundB){
+            int sum = E[a].x + S.E[b].x;
+            if(sum != 0){
+                T.E[c].i = i;
+                T.E[c].j = j;
+                T.E[c].x = sum;
+                a++;
+                b++;
+                c++;
+            }
+           }
+           else if(foundA){
+            T.E[c].i = i;
+            T.E[c].j = j;
+            T.E[c].x = E[a].x;
+            a++;
+            c++;
+           }
+           else if(foundB){
+            T.E[c].i = i;
+            T.E[c].j = j;
+            T.E[c].x = S.E[b].x;
+            b++;
+            c++;
+           }
         }
         
     }
