@@ -72,27 +72,20 @@ void Sparse::add(Sparse& S, Sparse& T){
     {
         for (int j = 1; j <= n; j++)
         {
-            if(a < num && b < S.num){
-                if((E[a].i==i && E[a].j == j) || (S.E[b].i==i && S.E[b].j == j)){
-                if(E[a].i==S.E[b].i && E[a].j == S.E[b].j){
-                    S.E[b].x += E[a].x;
-                    a++;
-                    b++;
-                    new_num++;
-                }
-                else if(E[a].i < S.E[b].i ){
-                    a++;
-                    new_num++;
-                }
-                else if(E[a].i == S.E[b].i && E[a].j < S.E[b].j){
-                    a++;
-                    new_num++;
-                }
-                else{
-                    b++;
-                    new_num++;
-                }
+            bool foundA = (a < num && E[a].i == i && E[a].j == j);
+            bool foundB = (b < num && E[b].i == i && E[b].j == j);
+            if(foundA && foundB){
+                a++;
+                b++;
+                new_num++;
             }
+            else if(foundA){
+                a++;
+                new_num++;
+            }
+            else if(foundB){
+                a++;
+                new_num++;
             }
         }
         
@@ -104,17 +97,7 @@ void Sparse::add(Sparse& S, Sparse& T){
     {
         for (int j = 1; j <= n; j++)
         {
-            if((E[a].i==i && E[a].j == j) || (S.E[b].i==i && S.E[b].j == j)){
-                if(E[a].i==S.E[b].i && E[a].j == S.E[b].j){
-                    T.E[c].x = S.E[b].x + E[a].x;
-                    a++;
-                    b++;
-                    c++;
-                }
-                else{
-                    T.E[c].x = S.E[a].x + E[a].x;
-                }
-            }
+           
         }
         
     }
