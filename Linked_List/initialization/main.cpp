@@ -13,16 +13,17 @@ class List{
         Node* last;
 
         List(){
-            first = new Node();
-            last = new Node();
-            first = nullptr;
-            last = nullptr;
+            first = new Node;
+            last = new Node;
         }
 
         void set();
         void get();
 
-        ~List();
+        ~List(){
+            delete first;
+            delete last;
+        }
 };
 
 void List::set(){
@@ -33,7 +34,7 @@ void List::set(){
 
             for (int i = 1; i < 5; i++)
             {
-                Node* current;
+                Node* current = new Node;
                 current->data = a[i];
                 current->next = nullptr;
                 last->next = current;
@@ -42,15 +43,17 @@ void List::set(){
 }
 
 void List::get(){
-            int i = 0;
             Node* current;
             current = first;
-            while(current->next != 0){
+            while(current != 0){
                 cout<<current->data<<" ";
                 current = current->next;
             }
 }
 
 int main(){
-    
+    List L;
+    L.set();
+    L.get();
+    return 0;
 }
