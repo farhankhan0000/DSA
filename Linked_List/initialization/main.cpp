@@ -19,6 +19,7 @@ class List{
 
         void set();
         void get();
+        void Rget(Node* current);
 
         ~List(){
             Node* current = first;
@@ -55,9 +56,17 @@ void List::get(){
             }
 }
 
+void List::Rget(Node* current){
+    if(current != nullptr){
+        cout<<current->data<<" ";
+        Rget(current->next);
+    }
+}
+
+
 int main(){
     List L;
     L.set();
-    L.get();
+    L.Rget(L.first);
     return 0;
 }
