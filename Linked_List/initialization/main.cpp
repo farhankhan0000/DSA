@@ -19,9 +19,13 @@ class List{
 
         void set();
         void get();
-        void Rget(Node* current);
         int count(Node* current);
+        int sum(Node* current);
+        int max(Node* current);
+        int Rsum(Node* current);
+        void Rget(Node* current);
         int Rcount(Node* current);
+        int Rmax(Node* current);
 
         ~List(){
             Node* current = first;
@@ -34,7 +38,7 @@ class List{
 };
 
 void List::set(){
-    int a[] = {1, 2, 3, 4, 5};
+    int a[] = {8, 3, 7, 12, 9};
             first->data = a[0];
             first->next = nullptr;
             last = first;
@@ -67,6 +71,33 @@ int List::count(Node* current){
     return count;
 }
 
+int List::sum(Node* current){
+    int sum = 0;
+    while(current){
+        sum += current->data;
+        current = current->next;
+    }
+    return sum;
+}
+
+int List::max(Node* current){
+    int max = -32678;
+    while(current){
+        if(current->data > max){
+            max = current->data;
+        }
+        current = current->next;
+    }
+    return max;
+}
+
+int List::Rsum(Node* current){
+    if(current == 0){
+        return 0;
+    }
+    return Rsum(current->next) + current->data;
+}
+
 void List::Rget(Node* current){
     if(current != nullptr){
         cout<<current->data<<" ";
@@ -83,11 +114,17 @@ int List::Rcount(Node* current){
     }
 }
 
+int List::Rmax(Node* current){
+    int x = 0;
+}
+
 
 int main(){
     List L;
     L.set();
     L.Rget(L.first);
     cout<<L.count(L.first);
+    cout<<"  "<<L.Rsum(L.first)<<"\n";
+    cout<<"max = "<<L.max(L.first);
     return 0;
 }
