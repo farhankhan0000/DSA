@@ -20,6 +20,8 @@ class List{
         void set();
         void get();
         void Rget(Node* current);
+        int count(Node* current);
+        int Rcount(Node* current);
 
         ~List(){
             Node* current = first;
@@ -60,6 +62,15 @@ void List::Rget(Node* current){
     if(current != nullptr){
         cout<<current->data<<" ";
         Rget(current->next);
+    }
+}
+
+int List::Rcount(Node* current){
+    if(current == 0){
+        return 0;
+    }
+    else{
+        return count(current->next) + 1;
     }
 }
 
