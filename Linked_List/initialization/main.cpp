@@ -22,12 +22,14 @@ class List{
         int count(Node* current);
         int sum(Node* current);
         int max(Node* current);
+        Node* improved_search(Node* current, int key);
         Node* search(Node* current, int key);
         int Rsum(Node* current);
         void Rget(Node* current);
         int Rcount(Node* current);
         int Rmax(Node* current);
         Node* Rsearch(Node* current, int key);
+
 
         ~List(){
             Node* current = first;
@@ -103,6 +105,23 @@ Node* List::search(Node* current, int key){
     return 0;
 }
 
+Node* List::improved_search(Node* current, int key){
+    Node* q = nullptr;
+    while (current)
+    {
+        if(key == current->data){
+            q->next = current->next;
+            current->next = first;
+            first = current;
+            return current;
+        }
+        q = current;
+        current = current->next;
+    }
+    return 0;
+    
+}
+
 Node* List::Rsearch(Node* current, int key){
     if(current == 0){
         return 0;
@@ -154,10 +173,7 @@ int List::Rmax(Node* current){
 int main(){
     List L;
     L.set();
+    cout<<L.improved_search(L.first, 12)<<" ";
     L.Rget(L.first);
-    cout<<L.count(L.first);
-    cout<<"  "<<L.Rsum(L.first)<<"\n";
-    cout<<"max = "<<L.Rmax(L.first)<<"\n";
-    cout<<L.Rsearch(L.first, 12);
     return 0;
 }
