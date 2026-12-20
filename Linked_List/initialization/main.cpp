@@ -58,6 +58,15 @@ void List::get(){
             }
 }
 
+int List::count(Node* current){
+    int count = 0;
+    while(current){
+        count++;
+        current = current->next;
+    }
+    return count;
+}
+
 void List::Rget(Node* current){
     if(current != nullptr){
         cout<<current->data<<" ";
@@ -79,5 +88,6 @@ int main(){
     List L;
     L.set();
     L.Rget(L.first);
+    cout<<L.count(L.first);
     return 0;
 }
