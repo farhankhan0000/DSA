@@ -20,14 +20,17 @@ class Array{
         }
 
         void sort_asc(){
-            int i = 0;
             bool swapped = true;
             while(swapped){
                 swapped = false;
-                if(A[i] > A[i+1]){
+                for (int i = 0; i < length-1; i++)
+                {
+                    if(A[i] > A[i+1]){
                     swap(A[i], A[i+1]);
                     swapped = true;
                 }
+                }
+                
             }
         }
 };
