@@ -21,8 +21,13 @@ class List{
         void get();
 
         ~List(){
-            delete first;
             delete last;
+            Node* current = first;
+            while(current != nullptr){
+                delete current;
+                current = current->next;
+            }
+            delete first;
         }
 };
 
