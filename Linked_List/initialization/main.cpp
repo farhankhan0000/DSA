@@ -116,6 +116,16 @@ int List::Rcount(Node* current){
 
 int List::Rmax(Node* current){
     int x = 0;
+    if(current == 0){
+        return INT_MIN;
+    }
+    x = Rmax(current->next);
+    if(x > current->data){
+        return x;
+    }
+    else{
+        return current->data;
+    }
 }
 
 
@@ -125,6 +135,6 @@ int main(){
     L.Rget(L.first);
     cout<<L.count(L.first);
     cout<<"  "<<L.Rsum(L.first)<<"\n";
-    cout<<"max = "<<L.max(L.first);
+    cout<<"max = "<<L.Rmax(L.first);
     return 0;
 }
