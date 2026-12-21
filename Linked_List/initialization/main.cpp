@@ -24,6 +24,7 @@ class List{
         int max(Node* current);
         Node* improved_search(Node* current, int key);
         Node* search(Node* current, int key);
+        void insert(int index);
         int Rsum(Node* current);
         void Rget(Node* current);
         int Rcount(Node* current);
@@ -122,6 +123,28 @@ Node* List::improved_search(Node* current, int key){
     
 }
 
+void List::insert(int index){
+    int x;
+    cout<<"Enter the data of the node ";
+    cin>>x;
+    Node* new_node = new Node;
+    new_node->data = x;
+    if(index == 0){
+        new_node->next = first;
+        first = new_node;
+    }
+    else {
+        Node* p = new Node;
+        p = first;
+        for (int i = 0; i < index-1; i++)
+        {
+            p = p->next;
+        }
+        new_node->next = p->next;
+        p->next = new_node;
+    }
+}
+
 Node* List::Rsearch(Node* current, int key){
     if(current == 0){
         return 0;
@@ -167,6 +190,7 @@ int List::Rmax(Node* current){
     else{
         return current->data;
     }
+
 }
 
 
