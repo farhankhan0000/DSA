@@ -25,6 +25,7 @@ class List{
         Node* improved_search(Node* current, int key);
         Node* search(Node* current, int key);
         void insert(int index);
+        void delete_node(int index);
         int Rsum(Node* current);
         void Rget(Node* current);
         int Rcount(Node* current);
@@ -142,6 +143,16 @@ void List::insert(int index){
         }
         new_node->next = p->next;
         p->next = new_node;
+    }
+}
+
+void List::delete_node(int index){
+    Node* p = new Node;
+    p = first;
+    if(index == 1){
+        first = first->next;
+        p = nullptr;
+        delete p;
     }
 }
 
