@@ -17,7 +17,7 @@ class List{
             last = new Node;
         }
 
-        void set();
+        void set(int a[], int array_size);
         void get();
         int count(Node* current);
         int sum(Node* current);
@@ -43,8 +43,7 @@ class List{
         }
 };
 
-void List::set(){
-    int a[] = {8, 3, 7, 12, 9};
+void List::set(int a[], int array_size){
             first->data = a[0];
             first->next = nullptr;
             last = first;
@@ -112,9 +111,11 @@ Node* List::improved_search(Node* current, int key){
     while (current)
     {
         if(key == current->data){
-            q->next = current->next;
-            current->next = first;
-            first = current;
+            if(q!=nullptr){
+                q->next = current->next;
+                current->next = first;
+                first = current;
+            }
             return current;
         }
         q = current;
@@ -206,9 +207,13 @@ int List::Rmax(Node* current){
 
 
 int main(){
+    int a[] = {12, 15, 20, 30, 45};
     List L;
-    L.set();
-    cout<<L.improved_search(L.first, 12)<<" ";
+    L.set(a, 5);
+    Node*p = L.improved_search(L.first, 12);
+    if(p!=nullptr){
+        cout<<p->data<<" \n";
+    }
     L.Rget(L.first);
     return 0;
 }
