@@ -24,7 +24,7 @@ class List{
         int max(Node* current);
         Node* improved_search(Node* current, int key);
         Node* search(Node* current, int key);
-        void insert(int index);
+        void insert(int index, int x);
         void delete_node(int index);
         int Rsum(Node* current);
         void Rget(Node* current);
@@ -125,10 +125,7 @@ Node* List::improved_search(Node* current, int key){
     
 }
 
-void List::insert(int index){
-    int x;
-    cout<<"Enter the data of the node ";
-    cin>>x;
+void List::insert(int index, int x){
     Node* new_node = new Node;
     new_node->data = x;
     if(index == 0){
@@ -214,6 +211,7 @@ int main(){
     if(p!=nullptr){
         cout<<p->data<<" \n";
     }
+    L.insert(4, 33);
     L.Rget(L.first);
     return 0;
 }
