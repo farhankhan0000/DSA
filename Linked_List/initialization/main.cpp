@@ -25,6 +25,7 @@ class List{
         Node* improved_search(Node* current, int key);
         Node* search(Node* current, int key);
         void insert(int index, int x);
+        void insert_last(int x);
         void delete_node(int index);
         int Rsum(Node* current);
         void Rget(Node* current);
@@ -175,6 +176,19 @@ void List::Rget(Node* current){
     if(current != nullptr){
         cout<<current->data<<" ";
         Rget(current->next);
+    }
+}
+
+void List::insert_last(int x){
+    Node* p = new Node;
+    p->data = x;
+    p->next = nullptr;
+    if(first==0){
+        first = last = p;
+    }
+    else{
+        last->next = p;
+        last = p;
     }
 }
 
