@@ -264,6 +264,7 @@ int main(){
         L.insert_last(x);
 
     }
+    L.insert_sorted(20);
     L.Rget(L.first);
     return 0;
 }
