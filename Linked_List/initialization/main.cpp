@@ -28,6 +28,7 @@ class List{
         void insert_sorted(int x);
         void insert_last(int x);
         void delete_node(int index);
+        bool check_sort();
         int Rsum(Node* current);
         void Rget(Node* current);
         int Rcount(Node* current);
@@ -182,6 +183,20 @@ void List::delete_node(int index){
     }
 }
 
+bool List::check_sort(){
+    int x = -32678;
+    Node* p = new Node;
+    p = first;
+    while(p != nullptr){
+        if(p->data < x){
+            return false;
+        }
+        x = p->data;
+        p = p->next;
+    }
+    return true;
+}
+
 Node* List::Rsearch(Node* current, int key){
     if(current == 0){
         return 0;
@@ -266,5 +281,6 @@ int main(){
     }
     L.insert_sorted(20);
     L.Rget(L.first);
+    cout<<L.check_sort();
     return 0;
 }
