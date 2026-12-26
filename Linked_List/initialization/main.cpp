@@ -25,6 +25,7 @@ class List{
         Node* improved_search(Node* current, int key);
         Node* search(Node* current, int key);
         void insert(int index, int x);
+        void insert_sorted(int x);
         void insert_last(int x);
         void delete_node(int index);
         int Rsum(Node* current);
@@ -146,6 +147,28 @@ void List::insert(int index, int x){
         }
         new_node->next = p->next;
         p->next = new_node;
+    }
+}
+
+void List::insert_sorted(int x){
+    Node* new_node = new Node;
+    new_node->data = x;
+    new_node->next = nullptr;
+
+    if(new_node->data < first->data){
+        new_node->next = first;
+        first = new_node;
+    }
+    else{
+        Node* p = new Node;
+        Node* q = nullptr;
+        p = first;
+        while(p && p->data < new_node->data){
+            q = p;
+            p = p->next;
+        }
+        new_node->next = q->next;
+        q->next = new_node;
     }
 }
 
