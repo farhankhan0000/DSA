@@ -29,6 +29,7 @@ class List{
         void insert_last(int x);
         void delete_node(int index);
         bool check_sort();
+        void remove_duplicated_sorted();
         int Rsum(Node* current);
         void Rget(Node* current);
         int Rcount(Node* current);
@@ -173,6 +174,25 @@ void List::insert_sorted(int x){
     }
 }
 
+void List::remove_duplicated_sorted(){
+    Node* p = new Node;
+    p = first;
+    Node* q = new Node;
+    q = first->next;
+
+    while(q != nullptr){
+        if(p->data != q->data){
+            p = q;
+            q = q->next;
+        }
+        else{
+            p->next = q->next;
+            delete q;
+            q = p->next;
+        }
+    }
+}
+
 void List::delete_node(int index){
     Node* p = new Node;
     p = first;
@@ -279,8 +299,9 @@ int main(){
         L.insert_last(x);
 
     }
-    L.insert_sorted(20);
+    // L.insert_sorted(20);
+    // cout<<L.check_sort();
+    L.remove_duplicated_sorted();
     L.Rget(L.first);
-    cout<<L.check_sort();
     return 0;
 }
