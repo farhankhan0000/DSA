@@ -13,8 +13,8 @@ class List{
         Node* last;
 
         List(){
-            first = new Node;
-            last = new Node;
+            first = nullptr;
+            last = nullptr;
         }
 
         void set(int a[], int array_size);
@@ -45,11 +45,15 @@ class List{
 };
 
 void List::set(int a[], int array_size){
+            if(array_size == 0){
+                return;
+            }
+            first = new Node;
             first->data = a[0];
             first->next = nullptr;
             last = first;
 
-            for (int i = 1; i < 5; i++)
+            for (int i = 1; i < array_size; i++)
             {
                 Node* current = new Node;
                 current->data = a[i];
@@ -218,14 +222,25 @@ int List::Rmax(Node* current){
 
 
 int main(){
-    int a[] = {12, 15, 20, 30, 45};
+    // int a[] = {12, 15, 20, 30, 45};
+    // List L;
+    // L.set(a, 5);
+    // Node*p = L.improved_search(L.first, 12);
+    // if(p!=nullptr){
+    //     cout<<p->data<<" \n";
+    // }
+    // L.insert(4, 33);
     List L;
-    L.set(a, 5);
-    Node*p = L.improved_search(L.first, 12);
-    if(p!=nullptr){
-        cout<<p->data<<" \n";
+    int no_of_elements;
+    cout<<"Enter the no of elements to insert\n";
+    cin>>no_of_elements;
+    for(int i = 0; i < no_of_elements; i++){
+        int x;
+        cout<<"Enter the elment \n";
+        cin>>x;
+        L.insert_last(x);
+
     }
-    L.insert(4, 33);
     L.Rget(L.first);
     return 0;
 }
