@@ -30,6 +30,7 @@ class List{
         void delete_node(int index);
         bool check_sort();
         void remove_duplicated_sorted();
+        void reverse();
         int Rsum(Node* current);
         void Rget(Node* current);
         int Rcount(Node* current);
@@ -215,6 +216,26 @@ bool List::check_sort(){
         p = p->next;
     }
     return true;
+}
+
+void List::reverse(){
+    int size;
+    cout<<"Enter the size of array\n";
+    cin>>size;
+    int * a = new int[size];
+    int i = 0;
+    Node* p = new Node;
+    p = first;
+    while(p != nullptr){
+        a[i++] = p->data;
+        p = p->next;
+    }
+    p = first;
+    i = size-1;
+    while(p != nullptr){
+        p->data = a[i--];
+        p = p->next;
+    }
 }
 
 Node* List::Rsearch(Node* current, int key){
