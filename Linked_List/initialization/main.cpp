@@ -32,6 +32,7 @@ class List{
         void remove_duplicated_sorted();
         void reverse_element(int size);
         void reverse_node();
+        void reverse_node_recursive(Node* q, Node* p);
         int Rsum(Node* current);
         void Rget(Node* current);
         int Rcount(Node* current);
@@ -250,6 +251,16 @@ void List::reverse_node(){
     first = q;
 }
 
+void List::reverse_node_recursive(Node* q, Node* p){
+    if(p!=nullptr){
+        reverse_node_recursive(p, p->next);
+        p->next = q;
+    }
+    else{
+        first = q;
+    }
+}
+
 Node* List::Rsearch(Node* current, int key){
     if(current == 0){
         return 0;
@@ -335,7 +346,7 @@ int main(){
     // L.insert_sorted(20);
     // cout<<L.check_sort();
     L.Rget(L.first);
-    L.reverse_node();
+    L.reverse_node_recursive(nullptr, L.first);
     // L.remove_duplicated_sorted();
     L.Rget(L.first);
     return 0;
