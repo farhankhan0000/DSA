@@ -237,16 +237,17 @@ void List::reverse_element(int size){
 }
 
 void List::reverse_node(){
+    Node* p = first;
     Node* q = nullptr;
     Node* r = nullptr;
-    Node* p = new Node;
-    p = first;
+    
     while(p != nullptr){
         r = q;
         q = p;
         p = p->next;
         q->next = r;
     }
+    first = q;
 }
 
 Node* List::Rsearch(Node* current, int key){
@@ -334,7 +335,7 @@ int main(){
     // L.insert_sorted(20);
     // cout<<L.check_sort();
     L.Rget(L.first);
-    L.reverse_element(no_of_elements);
+    L.reverse_node();
     // L.remove_duplicated_sorted();
     L.Rget(L.first);
     return 0;
