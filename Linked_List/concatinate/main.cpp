@@ -96,10 +96,12 @@ void List::get(Node* current){
 int main(){
     List L;
     int a[] = {5, 10, 15, 20, 25};
-    int b[] = {30, 32, 35, 40, 50};
+    int b[] = {18, 19, 21, 40, 50};
     L.set1(a, 5);
     L.set2(b, 5);
     // L.get(L.first);
     // L.get(L.second);
+    L.concatinate();
+    L.get(L.third);
     return 0;
 }
