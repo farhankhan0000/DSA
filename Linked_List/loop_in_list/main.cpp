@@ -19,6 +19,8 @@ class List{
 
         void insert_last(int num);
         void get(Node* current);
+        void create(int a[], int size);
+        bool check_loop(Node* current);
 
         ~List(){
             delete [] first;
@@ -36,4 +38,33 @@ void List::insert_last(int num){
         last->next = p;
         last = p;
     }
+}
+
+void List::get(Node* current){
+    while(current!=nullptr){
+        cout<<current->data<<" ";
+        current = current->next;
+    }
+}
+
+void List::create(int a[], int size){
+    for (int i = 0; i < size; i++)
+    {
+        insert_last(a[i]);
+    }
+}
+
+bool List::check_loop(Node* current){
+    Node* p;
+    Node* q;
+    p = q = current;
+    while(q != nullptr && q->next != nullptr){
+        p = p->next;
+        q = q->next;
+        q = q->next;
+        if(p == q){
+            return true;
+        }
+    }
+    return false;
 }
