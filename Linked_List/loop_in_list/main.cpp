@@ -20,6 +20,7 @@ class List{
         void insert_last(int num);
         void get(Node* current);
         void create(int a[], int size);
+        void create_loop_list(int a[], int size);
         bool check_loop(Node* current);
 
         ~List(){
@@ -54,6 +55,14 @@ void List::create(int a[], int size){
     }
 }
 
+void List::create_loop_list(int a[], int size){
+    for (int i = 0; i < size; i++)
+    {
+        insert_last(a[i]);
+    }
+    last->next = first;
+}
+
 bool List::check_loop(Node* current){
     Node* p;
     Node* q;
@@ -67,4 +76,21 @@ bool List::check_loop(Node* current){
         }
     }
     return false;
+}
+
+int main(){
+    List L;
+    int size;
+    cout<<"Enter the size of the array: ";
+    cin>>size;
+    int * arr = new int[size];
+    cout<<"Enter the elements you want to put in list: ";
+    for (int i = 0; i < size; i++)
+    {
+        cin>>arr[i];
+    }
+    L.create_loop_list(arr, size);
+    // L.get(L.first);
+    cout<<L.check_loop(L.first);
+    
 }
