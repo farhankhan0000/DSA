@@ -23,6 +23,7 @@ class Circular_List{
         void create_circular_list(int a[], int size);
         void insert(Node* current, int index, int x);
         int length(Node* current);
+        void delete_node(Node* current, int index);
 
         ~Circular_List(){
             delete [] head;
@@ -111,6 +112,35 @@ void Circular_List::insert(Node* p, int index, int x){
         
     }
 
+}
+
+void Circular_List::delete_node(Node* p, int index){
+    int x;
+    if(index < 1 || index > length(p)){
+        cout<<"wrong index"<<endl;
+        return;
+    }
+    if(index == 1){
+        while(p->next != NULL){
+            p = p->next;
+        }
+        p->next = head->next;
+        x = head->data;
+        delete head;
+        head = p->next;
+    }
+    else{
+        for (int i = 0; i < index-2; i++)
+        {
+            p = p->next;
+        }
+        Node* q = new Node;
+        q = p->next;
+        p->next = q->next;
+        x = q->data;
+        delete q;
+
+    }
 }
 
 
