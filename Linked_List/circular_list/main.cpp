@@ -19,6 +19,7 @@ class Circular_List{
 
         void insert_last(int num);
         void get(Node* current);
+        void Rget(Node* current);
         void create_circular_list(int a[], int size);
 
         ~Circular_List(){
@@ -40,10 +41,20 @@ void Circular_List::insert_last(int num){
 }
 
 void Circular_List::get(Node* current){
-    while(current!=nullptr){
+    do{
         cout<<current->data<<" ";
         current = current->next;
+    }while(current!=first);
+}
+
+void Circular_List::Rget(Node* current){
+    static int flag = 0;
+    if(current != first || flag == 0){
+        flag = 1;
+        cout<<current->data<<" ";
+        Rget(current->next);
     }
+    flag = 0;
 }
 
 
