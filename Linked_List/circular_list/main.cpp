@@ -156,8 +156,7 @@ int main(){
         cin>>arr[i];
     }
     L.create_circular_list(arr, size);
-    L.insert(L.head, 5, 10);
+    L.delete_node(L.head, 5);
     L.Rget(L.head);
-   
-    
+
 }
