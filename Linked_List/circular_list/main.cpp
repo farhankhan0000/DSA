@@ -9,11 +9,11 @@ class Node{
 
 class Circular_List{
     public:
-        Node* first;
+        Node* head;
         Node* last;
 
         Circular_List(){
-            first = nullptr;
+            head = nullptr;
             last = nullptr;
         }
 
@@ -21,9 +21,10 @@ class Circular_List{
         void get(Node* current);
         void Rget(Node* current);
         void create_circular_list(int a[], int size);
+        void insert(Node* current, int index, int x);
 
         ~Circular_List(){
-            delete [] first;
+            delete [] head;
         }
 };
 
@@ -31,8 +32,8 @@ void Circular_List::insert_last(int num){
     Node* p = new Node;
     p->data = num;
     p->next = nullptr;
-    if(first == 0){
-        first = last = p;
+    if(head == 0){
+        head = last = p;
     }
     else{
         last->next = p;
@@ -44,12 +45,12 @@ void Circular_List::get(Node* current){
     do{
         cout<<current->data<<" ";
         current = current->next;
-    }while(current!=first);
+    }while(current!=head);
 }
 
 void Circular_List::Rget(Node* current){
     static int flag = 0;
-    if(current != first || flag == 0){
+    if(current != head || flag == 0){
         flag = 1;
         cout<<current->data<<" ";
         Rget(current->next);
@@ -63,7 +64,29 @@ void Circular_List::create_circular_list(int a[], int size){
     {
         insert_last(a[i]);
     }
-    last->next = first;
+    last->next = head;
+}
+
+void Circular_List::insert(Node* p, int index, int x){
+    Node* t;
+    if(index == 0){
+        t = new Node;
+        t->data = x;
+        if(head==NULL){
+            head = t;
+            head->next = head;
+        }
+        else{
+            while(p->next != head){
+                p = p->next;
+            }
+            t->next = head;
+            p->next = t;
+            head = t;
+        }
+        
+    }
+    
 }
 
 
@@ -79,7 +102,7 @@ int main(){
         cin>>arr[i];
     }
     L.create_circular_list(arr, size);
-    L.Rget(L.first);
+    L.Rget(L.head);
    
     
 }
