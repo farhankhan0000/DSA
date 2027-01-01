@@ -79,7 +79,7 @@ int main(){
         cin>>arr[i];
     }
     L.create_circular_list(arr, size);
-    // L.get(L.first);
+    L.Rget(L.first);
    
     
 }
