@@ -22,6 +22,7 @@ class Circular_List{
         void Rget(Node* current);
         void create_circular_list(int a[], int size);
         void insert(Node* current, int index, int x);
+        int length(Node* current);
 
         ~Circular_List(){
             delete [] head;
@@ -67,8 +68,20 @@ void Circular_List::create_circular_list(int a[], int size){
     last->next = head;
 }
 
+int Circular_List::length(Node* current){
+    int length;
+    do{
+        length++;
+        current = current->next;
+    }while(current != head);
+    return length;
+}
+
 void Circular_List::insert(Node* p, int index, int x){
     Node* t;
+    if(index < 0 || index > length(p)){
+        return;
+    }
     if(index == 0){
         t = new Node;
         t->data = x;
