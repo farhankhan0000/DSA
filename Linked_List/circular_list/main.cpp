@@ -86,7 +86,18 @@ void Circular_List::insert(Node* p, int index, int x){
         }
         
     }
-    
+    else{
+        for (int i = 0; i < index-1; i++)
+        {
+            p = p->next;
+        }
+        t = new Node;
+        t->data = x;
+        t->next = p->next;
+        p->next = t;
+        
+    }
+
 }
 
 
