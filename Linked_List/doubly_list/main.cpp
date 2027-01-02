@@ -18,6 +18,7 @@ class List{
 
         void create(int a[], int size);
         void display(Node* p);
+        int length(Node* p);
 };
 
 void List::create(int a[], int size){
@@ -47,4 +48,13 @@ void List::display(Node* p){
         p = p->next;
     }
     cout<<endl;
+}
+
+int List::length(Node* p){
+    int length = 0;
+    while(p){
+        length++;
+        p = p->next;
+    }
+    return length;
 }
